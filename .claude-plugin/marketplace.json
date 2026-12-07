@@ -1,0 +1,20 @@
+{
+  "name": "peritus",
+  "owner": {
+    "name": "Peritus",
+    "url": "https://peritus.is"
+  },
+  "metadata": {
+    "description": "Agent plugins from Peritus."
+  },
+  "plugins": [
+    {
+      "name": "sharepoint-custom-intranet",
+      "source": "./plugins/sharepoint-custom-intranet",
+      "description": "Plan, build and deploy a fully custom SharePoint Online intranet as an SPFx full-page app.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": ["sharepoint", "spfx", "intranet", "microsoft-365"]
+    }
+  ]
+}

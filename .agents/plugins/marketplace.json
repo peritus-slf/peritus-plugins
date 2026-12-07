@@ -1,0 +1,20 @@
+{
+  "name": "peritus",
+  "interface": {
+    "displayName": "Peritus"
+  },
+  "plugins": [
+    {
+      "name": "sharepoint-custom-intranet",
+      "source": {
+        "source": "local",
+        "path": "./plugins/sharepoint-custom-intranet"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "sharepoint-custom-intranet",
+  "version": "1.0.0",
+  "description": "Plan, build and deploy a fully custom SharePoint Online intranet as an SPFx full-page app.",
+  "author": {
+    "name": "Peritus",
+    "url": "https://peritus.is"
+  },
+  "homepage": "https://github.com/peritus-slf/peritus-plugins",
+  "repository": "https://github.com/peritus-slf/peritus-plugins",
+  "license": "MIT",
+  "keywords": ["sharepoint", "spfx", "intranet", "microsoft-365"]
+}
