@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="cloud" gradientUnits="userSpaceOnUse" x1="240" y1="0" x2="770" y2="0">
+      <stop offset="0" stop-color="#e5532d"/>
+      <stop offset="0.55" stop-color="#ef8a32"/>
+      <stop offset="1" stop-color="#f8b23a"/>
+    </linearGradient>
+  </defs>
+  <polygon points="512,57 906,284.5 906,739.5 512,967 118,739.5 118,284.5"
+           fill="#3868d8" stroke="#3868d8" stroke-width="48" stroke-linejoin="round"/>
+  <g fill="none" stroke="url(#cloud)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+    <!-- left hook: short stem, baseline, left lobe, top lobe -->
+    <path d="M470 530 L470 613 A40 40 0 0 1 430 653 L338 653 A98 98 0 0 1 337 457 A148 148 0 0 1 629.5 416.3"/>
+    <!-- P: tail and stem rising into the closed right lobe -->
+    <path d="M528 729 L528 534 A119 119 0 1 1 647 653 L568 653 A40 40 0 0 1 528 613"/>
+  </g>
+</svg>
