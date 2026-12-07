@@ -1,20 +1,25 @@
 {
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "peritus",
+  "description": "Agent plugins from Peritus for Claude Code and Codex.",
   "owner": {
     "name": "Peritus slf",
     "url": "https://peritus.is"
   },
-  "metadata": {
-    "description": "Agent plugins from Peritus."
-  },
   "plugins": [
     {
       "name": "sharepoint-custom-intranet",
+      "displayName": "SharePoint Custom Intranet",
       "source": "./plugins/sharepoint-custom-intranet",
       "description": "Plan, build and deploy a fully custom SharePoint Online intranet as an SPFx full-page app.",
       "version": "1.0.0",
+      "author": {
+        "name": "Peritus slf",
+        "url": "https://peritus.is"
+      },
       "category": "productivity",
-      "keywords": ["sharepoint", "spfx", "intranet", "microsoft-365"]
+      "keywords": ["sharepoint", "spfx", "intranet", "microsoft-365"],
+      "homepage": "https://github.com/peritus-slf/peritus-plugins/tree/main/plugins/sharepoint-custom-intranet"
     }
   ]
 }

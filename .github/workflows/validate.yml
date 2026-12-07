@@ -1,0 +1,47 @@
+name: Validate
+
+# No path filter: if this becomes a required check, a filtered-out run would
+# never report and the pull request would wait for it.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Claude Code
+        run: |
+          for attempt in 1 2 3; do
+            npm install -g @anthropic-ai/claude-code@latest && claude --version && exit 0
+            sleep $((attempt * 10))
+          done
+          echo "::error::Claude Code did not install."
+          exit 1
+
+      - name: Validate marketplace
+        run: claude plugin validate .
+
+      - name: Validate plugins against the directory rules
+        run: |
+          set -euo pipefail
+          for dir in plugins/*/; do
+            echo "::group::${dir%/}"
+            claude plugin validate --profile directory "${dir%/}"
+            echo "::endgroup::"
+          done
+
+      - name: Repository checks
+        run: python3 scripts/plugins.py check

@@ -1,23 +1,16 @@
 # Peritus plugins
 
-Agent plugins for Claude Code and OpenAI Codex.
+Agent plugins from [Peritus](https://peritus.is) for Claude Code and OpenAI Codex.
+
+> **Trust before you install.** Plugins run with your agent's permissions. Read a plugin's README and files before installing or updating it.
 
 ## Plugins
 
-### sharepoint-custom-intranet
-
-Plan, build and deploy a fully custom SharePoint Online intranet: your own HTML, CSS and TypeScript with in-app subpages, running as an SPFx full-page app instead of the out-of-the-box site templates.
-
-The skill walks through:
-
-1. **Planning**: requirements, a reference page, user stories and journeys, and a design system or brand taken from a public website or your own files.
-2. **Build**: scaffolds an SPFx web part from a worked example (news, documents, calendar, people directory, HR, IT help).
-3. **Deploy**: app catalog, tenant-wide deployment, a blank host site, the app as homepage, trimmed SharePoint chrome.
-4. **Verify**: walks every user journey on the live site.
-
-Requires Node.js LTS and a SharePoint or Global admin account on the target Microsoft 365 tenant.
-
-> The skill makes tenant-wide changes (it creates the app catalog if missing, deploys a solution to all sites, and creates a site). It lists each change and asks before making it. Try it on a test or demo tenant first.
+<!-- plugins:start -->
+| Plugin | What it does | Category | Install in Claude Code |
+|---|---|---|---|
+| [SharePoint Custom Intranet](plugins/sharepoint-custom-intranet) | Plan, build and deploy a fully custom SharePoint Online intranet as an SPFx full-page app. | productivity | `/plugin install sharepoint-custom-intranet@peritus` |
+<!-- plugins:end -->
 
 ## Install
 
@@ -25,8 +18,10 @@ Requires Node.js LTS and a SharePoint or Global admin account on the target Micr
 
 ```
 /plugin marketplace add peritus-slf/peritus-plugins
-/plugin install sharepoint-custom-intranet@peritus
+/plugin install <plugin-name>@peritus
 ```
+
+Or add the marketplace, then browse it in `/plugin` → **Discover**.
 
 **Codex**
 
@@ -34,8 +29,38 @@ Requires Node.js LTS and a SharePoint or Global admin account on the target Micr
 codex plugin marketplace add peritus-slf/peritus-plugins
 ```
 
-Then install **sharepoint-custom-intranet** from the Plugins directory in the ChatGPT desktop app.
+Then install the plugin from the Plugins directory in the ChatGPT desktop app.
+
+## Plugin structure
+
+```
+plugins/<plugin-name>/
+├── .claude-plugin/
+│   ├── plugin.json      # Claude Code manifest
+│   └── icon.png         # Listing icon (optional)
+├── plugin.json          # Portable manifest (Codex)
+├── skills/              # Skills, one folder per SKILL.md
+├── README.md
+└── LICENSE
+```
+
+Each plugin is listed in both `.claude-plugin/marketplace.json` (Claude Code) and `.agents/plugins/marketplace.json` (Codex).
+
+## Plugin names are permanent
+
+A plugin's `name` is the slug people install it under. Renaming it breaks existing installs. To change how it is labelled, edit `displayName` in `.claude-plugin/marketplace.json` instead.
+
+## Contributing
+
+Run the checks before opening a pull request:
+
+```
+claude plugin validate .
+python3 scripts/plugins.py check
+```
+
+After changing `.claude-plugin/marketplace.json`, regenerate the table above with `python3 scripts/plugins.py readme`.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+MIT, unless a plugin's own `LICENSE` says otherwise.
